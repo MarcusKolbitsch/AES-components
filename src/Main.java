@@ -49,7 +49,10 @@ private int[][] subBytes(int[][] matrix) {
     for (int i = 0; i < matrix.length; i++) {
         for (int j = 0; j < matrix[i].length; j++) {
             int value = matrix[i][j];
-            afterSubBytesMatrix[i][j] = findSBoxValue(value);
+            int row = (value >> 4) & 0x0F;
+            int col = value & 0x0F;
+
+            afterSubBytesMatrix[i][j] = SBOX[row][col];
         }
     }
 
